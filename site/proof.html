@@ -16,7 +16,7 @@
 <header class="nav">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg>Back to FuzzBuzz</a>
   <nav id="links" aria-label="Page sections">
-    <a href="#flow">Flow</a><a href="#maths">Calculation</a><a href="#agent">Agent</a><a href="#results">Results</a><a href="#rank">Ranking</a><a href="#emails">Emails</a><a href="#work">My work</a>
+    <a href="#agent">Watch it work</a><a href="#flow">Steps</a><a href="#maths">Numbers</a><a href="#results">Results</a><a href="#rank">Ranking</a><a href="#emails">Emails</a><a href="#work">My work</a>
   </nav>
   <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
@@ -24,21 +24,39 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-text">
-    <h1>Hey, I’m Farzana, and I find companies with stuck invoices</h1>
-    <p class="lead">When invoices keep getting stuck in customer portals, companies hire someone to deal with it. I find those job ads, then my AI agent researches each company and shows proof for every fact. Let me walk you through it. Company names are hidden here.</p>
-    <div class="actions"><a class="button" href="#agent">Watch my agent work</a><a class="button quiet" href="#flow">Start from the beginning</a></div>
-    <p class="note">I’m Shaik Farzana, and this is the engine behind my project, FuzzBuzz.</p>
+    <h1>How my AI agent works</h1>
+    <p class="lead">It does the homework on each company, the way a person would, and shows where it read everything.</p>
+    <dl class="gist">
+      <div><dt>What it reads</dt><dd>The company’s job ad, its website and other public pages</dd></div>
+      <div><dt>What it looks for</dt><dd>What they do, industry, size, head office, owner, customers and accounting software</dd></div>
+      <div><dt>What it keeps</dt><dd>Only facts it can prove with the exact words and a link</dd></div>
+    </dl>
+    <div class="actions"><a class="button" href="#agent">Watch it work</a><a class="button quiet" href="#flow">See each step</a></div>
+    <p class="note">This is the engine behind FuzzBuzz. Company names are hidden here.</p>
   </div>
   <div class="file" id="hero-file" aria-label="A real case from the project"></div>
 </section>
 
+<section id="agent">
+  <div class="head"><h2>Watch it work</h2><p>Pick a company and press play. You’ll see when it searched, read a page or handed in a fact, and what was refused. I’ve hidden the words that would name a company.</p></div>
+  <div class="controls">
+    <div><label for="case">Company</label><select id="case"></select></div>
+    <button class="button" id="play">Play the run</button>
+    <p id="case-meta"></p>
+  </div>
+  <div class="replay">
+    <div class="pane"><h3>What went in</h3><div id="case-input"></div><h3>What my agent did <span id="count"></span></h3><ol class="steps" id="steps" tabindex="0" aria-label="Agent steps"></ol></div>
+    <div class="pane"><h3>What came out</h3><div id="claims"></div><div id="rejected"></div></div>
+  </div>
+</section>
+
 <section id="flow">
-  <div class="head"><h2>First, this is how everything connects</h2><p>Each stage passes its results to the next one. Pick any stage and I’ll show you what goes in, what happens and what comes out.</p></div>
+  <div class="head"><h2>The steps, from job ad to email</h2><p>Tap a step to see what goes in, what happens and what comes out.</p></div>
   <div class="belt" id="belt" role="tablist" aria-label="Stages"></div>
   <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
 
-  <h3>This is what happens inside my agent</h3>
-  <p class="sub">I let the AI choose its own next step, but I don’t take its word for anything. Every fact has to pass checks the AI cannot change.</p>
+  <h3>What happens inside the agent</h3>
+  <p class="sub">The AI picks its own next step, but every fact has to pass checks it can’t change.</p>
   <div class="loop">
     <div class="box brain"><span class="logo" data-logo="gemini"></span><strong>Gemini decides</strong><p>Reads the job ad, sees which facts are missing, picks a tool</p></div>
     <span class="arrow" data-arrow></span>
@@ -52,7 +70,7 @@
 </section>
 
 <section id="maths">
-  <div class="head"><h2>This is how the numbers change, from links to companies</h2><p>I started with a pile of links and kept removing what didn’t fit. Every number is counted from my project’s own files, so nothing here is a guess.</p></div>
+  <div class="head"><h2>How 393 links became 16 companies</h2><p>I removed what didn’t fit, one check at a time. Every number is counted from my own files.</p></div>
   <div class="ledger" id="funnel"></div>
 
   <div class="split">
@@ -72,34 +90,21 @@
   <p class="sub" id="sum-note"></p>
 </section>
 
-<section id="agent">
-  <div class="head"><h2>Don’t just believe me, watch it work</h2><p>These are real steps from my agent’s log: when it searched, opened a page or handed in a fact, and where it was refused. I’ve hidden the words that would name a company.</p></div>
-  <div class="controls">
-    <div><label for="case">Company</label><select id="case"></select></div>
-    <button class="button" id="play">Play the run</button>
-    <p id="case-meta"></p>
-  </div>
-  <div class="replay">
-    <div class="pane"><h3>What went in</h3><div id="case-input"></div><h3>What my agent did <span id="count"></span></h3><ol class="steps" id="steps" tabindex="0" aria-label="Agent steps"></ol></div>
-    <div class="pane"><h3>What came out</h3><div id="claims"></div><div id="rejected"></div></div>
-  </div>
-</section>
-
 <section id="results">
-  <div class="head"><h2>These are the 16 companies I ended up with</h2><p>Pick one to open its case. A filled square is a fact with a source. An empty one means no proof passed, so I left it blank.</p></div>
+  <div class="head"><h2>The 16 companies it found</h2><p>Pick one to open its case. A filled square is a fact with a source. An empty one means no proof passed, so I left it blank.</p></div>
   <div class="table"><table><thead><tr><th>Company</th><th>Signal</th><th>Employees</th><th>Industry</th><th>Accounting software</th><th>Facts proved</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="sub">To be fair, a job ad is a hint that invoices get stuck, not proof. I also haven’t removed any company for its size yet.</p>
   <div class="finding"><h3>What I would bring to a first sales call</h3><p id="finding"></p></div>
 </section>
 
 <section id="rank">
-  <div class="head"><h2>This is who I would contact first, and why</h2><p>I score each company out of 100. Open any row to see every point. If I couldn’t prove something, it earns nothing.</p></div>
+  <div class="head"><h2>Who to contact first, and why</h2><p>I score each company out of 100. Open any row to see every point. If I couldn’t prove something, it earns nothing.</p></div>
   <div class="ranks" id="ranks"></div>
   <p class="sub" id="rank-note"></p>
 </section>
 
 <section id="emails">
-  <div class="head"><h2>These are the emails I drafted, but nothing gets sent</h2><p>The AI writes, code checks the wording, and a second AI checks the facts. Then it stops and waits for me. My project has no code that can send an email.</p></div>
+  <div class="head"><h2>The emails it drafted. None were sent</h2><p>The AI writes, then code and a second AI check it. Then it waits for a person. Nothing here can send an email.</p></div>
   <div class="mail">
     <div class="mail-list" id="mail-list" role="tablist" aria-label="Drafts"></div>
     <div class="letter" id="letter" role="tabpanel" aria-live="polite"></div>

@@ -1,4 +1,6 @@
 const $ = (q) => document.querySelector(q);
+// The main page and the details page share this file, so each part is only filled where it exists
+const put = (q, html) => { const el = $(q); if (el) el.innerHTML = html; };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const { funnel: F, agent: A, cases, ranking, drafts } = DATA;
 const link = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : '<span class="hush">Link hidden here</span>';
@@ -8,7 +10,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const small = matchMedia('(max-width: 960px)');
 const first = ranking.filter((r) => r.band === 'Contact first').length;
 const refused = A.code + A.second + A.recheck;
-document.querySelectorAll('[data-n]').forEach((el) => { el.textContent = F[el.dataset.n]; });
+const unmatched = ranking.filter((r) => r.points.find((p) => p[0] === 'industry')[1] === 0).length, T = DATA.ai_check;
+const N = { ...F, tried: A.tried, kept: A.kept, refused, first, unmatched, tested: T.checked, agreed: T.kept.right, picked: T.kept.checked, passed: T.close.right + T.other.right, skipped: T.close.checked + T.other.checked, unsure: T.not_sure, needs: DATA.tasks[0].ads.length };
+document.querySelectorAll('[data-n]').forEach((el) => { el.textContent = N[el.dataset.n]; });
 
 const menu = $('.menu'), links = $('#links');
 const setMenu = (open) => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
@@ -17,6 +21,7 @@ links.onclick = () => setMenu(false);
 
 // The word "Fuzz" grows fur that leans away from the pointer. Without canvas or fonts it stays a plain word.
 (async () => {
+  if (!$('#fuzz')) return;
   const box = $('#fuzz'), canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
   const shades = ['#b93616', '#d94420', '#f2542d', '#ff7148', '#ff9169'];
   let hairs = [], base = null, pad = 0, w = 0, h = 0, mouse = null, running = false;
@@ -99,15 +104,8 @@ links.onclick = () => setMenu(false);
 
 // Links used more than once
 const file = (name, text) => `<a href="files/${name}" target="_blank" rel="noopener">${text}</a>`;
-const data = (tab, text) => `<a href="#sources" data-tab="${tab}">${text}</a>`;
+const data = (tab, text) => $('#sources') ? `<a href="#sources" data-tab="${tab}">${text}</a>` : `<a href="details.html?tab=${tab}#sources">${text}</a>`;
 const bullets = (list) => `<ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>`;
-
-// What it does
-$('#needs').innerHTML = [
-  ['Find', 'It spots the headache', `FuzzBuzz reads job ads for people who chase invoices. ${F.jobs} jobs came down to ${F.companies} companies.`],
-  ['Rank', 'It tells you who’s first', `Every company gets a score out of 100, with the reason for each point. Right now, ${first} are worth calling first.`],
-  ['Prove', 'It shows its work', `It kept ${A.kept} facts, each saved with a quote and a link, and turned down ${refused} that had weak proof. No email goes out until a person says yes.`],
-].map(([a, h, p]) => `<div><p class="ask">${a}</p><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 // Try it: the same rules filter_ads.py uses
 const LEVEL = [['No clue here', 'This line doesn’t say anything about sending invoices.'], ['A small clue', 'They ask for experience with this kind of work. Worth a look.'], ['A good clue', 'Sending invoices or billing is part of the job here.'], ['A strong clue', 'Someone here deals with rejected or disputed invoices. That’s who FuzzBuzz looks for.']];
@@ -119,7 +117,7 @@ function check() {
   const why = [work, asks, trouble].filter(Boolean);
   $('#answer').innerHTML = text.trim() ? `<p class="big">${level} of 3</p><h3>${LEVEL[level][0]}</h3><p>${LEVEL[level][1]}</p>${why.length ? `<p>Words it noticed: ${why.map((w) => `<mark>${esc(w)}</mark>`).join(' ')}</p>` : ''}<p>${file('filter_ads.py.txt', 'See the rule it used')}</p>` : '<h3>Paste a line to start</h3>';
 }
-$('#line').oninput = check;
+if ($('#line')) $('#line').oninput = check;
 
 // The trail: one real company, five stops
 const LOGO = {
@@ -147,48 +145,51 @@ const stops = [
     u: ['Python'], b: 'The job ad, the proved facts, and my list of industries and software', k: [data('scores', 'All scores'), file('rank.py.txt', 'Code')], big: [F.companies, first], c: 'companies scored, worth calling first',
     s: `<p class="who">${esc(star.company)} got ${rank.score}</p><div class="meter">${rank.points.map(([k, got, max]) => `<span>${POINTS[k]}</span><i><b style="width:${got / max * 100}%"></b></i><span>${got} of ${max}</span>`).join('')}</div>` },
   { h: 'I wrote the hello, then stopped', p: 'Every email mentions something from that company’s own ad. That’s <mark>personalized outbound</mark>. Then it waits, because a person should press send. That’s a <mark>human in the loop</mark>.',
-    u: ['Gemini', 'Python'], b: 'The job ad, and a line about what the seller does', k: ['<a href="#calls">All five emails and LinkedIn messages</a>', file('drafts.py.txt', 'Code')], big: [drafts.length, 0], c: 'emails drafted, emails sent',
+    u: ['Gemini', 'Python'], b: 'The job ad, and a line about what the seller does', k: ['<a href="index.html#calls">All five emails and LinkedIn messages</a>', file('drafts.py.txt', 'Code')], big: [drafts.length, 0], c: 'emails drafted, emails sent',
     s: `<p class="who">Subject: ${esc(mail.subject)}</p><p>${esc(mail.body.split('\n\n')[1])}</p>` },
 ];
-$('#stops').innerHTML = stops.map((s, i) => `<li class="stop"><span class="num">${i + 1}</span>
+put('#stops', stops.map((s, i) => `<li class="stop"><span class="num">${i + 1}</span>
   <div class="say"><h3>${s.h}</h3><p>${s.p}</p><dl class="facts"><div><dt>What I used</dt><dd class="tools">${s.u.map(tool).join('')}</dd></div><div><dt>Where I looked</dt><dd>${s.b}</dd></div><div><dt>Check me</dt><dd class="links">${s.k.join('')}</dd></div></dl></div>
-  <div class="find"><p class="big"><span>${s.big[0]}</span>${ARROW}<span>${s.big[1]}</span></p><p class="cap">${s.c}</p><div class="slip">${s.s}</div></div></li>`).join('');
+  <div class="find"><p class="big"><span>${s.big[0]}</span>${ARROW}<span>${s.big[1]}</span></p><p class="cap">${s.c}</p><div class="slip">${s.s}</div></div></li>`).join(''));
 
-// Who to call
+// Who to call, with the scoring notes said in plain words
+const PLAIN = [[/^Staff handle rejected.*/, 'They’re hiring someone to fix rejected invoices'], [/^Invoice portals are part.*/, 'They’re hiring someone to send invoices through their customers’ websites'], [/^Asks for portal.*/, 'They want someone who has used customers’ invoice websites'],
+  [/^sells software for (.*), close.*/, 'They sell software for $1'], [/^(.*), an industry .*/, 'They work in $1'], [/^uses (.*?), .*/, 'They keep their accounts in $1'], [/^the ad asks for (.*?), .*/, 'The ad asks for $1'], [/^(names .*)/, 'Their job ad $1'],
+  [/^(.*?) staff( in the US)?, inside.*/, '$1 people work there$2, so they likely send a lot of invoices'], [/^(.*?) staff, but.*/, '$1 people work there, but that number is old'], [/^(.*?) staff, probably.*/, '$1 people work there, so it may be too small for now']];
+PLAIN.push([/^part of a larger group.*/, 'they’re part of a bigger group, so someone else may decide'], [/^already uses (.*?), a competitor.*/, 'they already use $1, a tool like yours. Ask what still takes them time']);
+const plain = (t) => { const p = PLAIN.find(([re]) => re.test(t)); return p ? t.replace(...p) : t; };
 const five = ranking.slice(0, 5);
-$('#contacts').innerHTML = five.map((r, i) => `<button data-i="${i}"><span class="face" aria-hidden="true">${esc(r.company.slice(-1))}</span>${esc(r.company)}<span class="pts">${r.score}</span></button>`).join('');
+put('#contacts', five.map((r, i) => `<button data-i="${i}"><span class="face" aria-hidden="true">${esc(r.company.slice(-1))}</span>${esc(r.company)}<span class="pts">${r.score}</span></button>`).join(''));
 function call(i) {
   const r = five[i], li = DATA.linkedin.find((x) => x.company === r.company), d = drafts.find((x) => x.company === r.company), c = cases.find((x) => x.company === r.company);
   document.querySelectorAll('#contacts button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
-  $('#call').innerHTML = `<div class="card"><div class="score"><h3>Why ${esc(r.company)}?</h3><b aria-label="${r.score} out of 100">${r.score}</b></div>
-    <ul>${r.reason.split('; ').map((x) => `<li>${esc(cap(x))}</li>`).join('')}</ul>${r.watch ? `<p class="watch">Careful: ${esc(r.watch)}</p>` : ''}</div>
-    ${d ? `<div class="mail"><p class="who">The email it drafts for you. Not sent</p><b>${esc(d.subject)}</b><p class="body">${esc(d.body)}</p>${li ? `<div class="linked"><p class="who">On LinkedIn, to connect</p><p>${esc(li.note)}</p><p class="who">After they accept</p><p>${esc(li.message)}</p></div>` : ''}</div>` : ''}`;
+  put('#call', `<div class="card"><div class="score"><h3>You should talk to ${esc(r.company)}</h3><p class="marks"><b>${r.score}</b> out of 100</p></div>
+    <ul>${r.reason.split('; ').map((x) => `<li>${esc(cap(plain(x)))}</li>`).join('')}</ul>${r.watch ? `<p class="watch">Careful: ${esc(plain(r.watch))}</p>` : ''}<dl class="facts"><div><dt>Who to ask for</dt><dd>${esc(d.to)}</dd></div></dl></div>
+    ${d ? `<details class="mail write"><summary><span class="pen">What could you say to them?</span></summary><p class="who">The email it drafts for you. Not sent</p><b>${esc(d.subject)}</b><p class="body">${esc(d.body)}</p>${li ? `<div class="linked"><p class="who">On LinkedIn, to connect</p><p>${esc(li.note)}</p><p class="who">After they accept</p><p>${esc(li.message)}</p></div>` : ''}</details>` : ''}`);
 }
-$('#contacts').onclick = (e) => { const b = e.target.closest('button'); if (b) call(+b.dataset.i); };
-call(0);
+if ($('#contacts')) { $('#contacts').onclick = (e) => { const b = e.target.closest('button'); if (b) call(+b.dataset.i); }; call(0); }
 
 // What the ads say about customers
 const most = Math.max(...DATA.tasks.map((t) => t.ads.length));
-$('#tasks').innerHTML = DATA.tasks.map((t) => `<details><summary><span>${t.task}</span><i aria-hidden="true"><b style="width:${t.ads.length / most * 100}%"></b></i><span class="n">${t.ads.length} of ${F.companies}</span></summary>
-  <ul>${t.ads.map((a) => `<li>${esc(a.company)}</li>`).join('')}</ul></details>`).join('');
-const unmatched = ranking.filter((r) => r.points.find((p) => p[0] === 'industry')[1] === 0).length;
-document.querySelectorAll('[data-n=unmatched]').forEach((e) => { e.textContent = unmatched; });
+const TASK = { 'Send invoices through portals': 'Sending invoices on their customers’ websites', 'Follow the invoice until it is paid': 'Following up until they get paid', 'Fix rejections and disputes': 'Fixing rejected or disputed invoices', 'Register on customer portals': 'Signing up on their customers’ websites', 'Chase missing purchase orders': 'Chasing missing order numbers' };
+put('#tasks', DATA.tasks.map((t) => `<details><summary><span>${TASK[t.task] || t.task}</span><i aria-hidden="true"><b style="width:${t.ads.length / most * 100}%"></b></i><span class="n">${t.ads.length} of ${F.companies}</span></summary>
+  <ul>${t.ads.map((a) => `<li>${esc(a.company)}</li>`).join('')}</ul></details>`).join(''));
 
 const S = DATA.stress, firstThree = ranking.slice(0, 3), steady = Math.min(...firstThree.map((r) => S.companies[r.company].top_three)), J = DATA.ai_check;
 const CRN = 'https://www.crn.com/events/gartner-7-ways-midsize-enterprises-can-future-proof-their-business';
-$('#gaps').innerHTML = [
+put('#gaps', [
   ['How often is it right?', J ? `Two AI models read 50 ads from new companies, without seeing FuzzBuzz’s answers. They agreed with ${J.kept.right} of the ${J.kept.checked} it kept, and ${J.close.right + J.other.right} of the ${J.close.checked + J.other.checked} it turned down. They split or weren’t sure on ${J.not_sure}. So its picks look good, but it may be too strict and miss some companies. This was AI, not a person, so I’m also marking the same 50 by hand. ${file('ai_check.py.txt', 'How it was checked')}` : 'I don’t know yet. Next, I’ll check 50 new companies by hand, and I’ll share the result, including the mistakes.'],
   ['Are my scores just a guess?', `I chose the marks, so I tested them. I made every mark up to 50% bigger or smaller, ${S.runs.toLocaleString('en-US')} times. Each of my top three stayed there at least ${steady}% of the time. I look for mid-sized companies, and one ${link(CRN, 'published range')} for that is 100 to 1,000 people. With that range, the same three still come first. ${file('stress.json', 'See the test')}`],
   ['Does it see enough job ads?', `More than before. I started with three job boards, then added Workable and Rippling and read open ads from ${DATA.wider.companies} more companies. I’m using some of them to test FuzzBuzz, so none are in my list yet. It still misses companies that advertise somewhere else.`],
   ['Has it won a customer?', 'Not yet. I haven’t contacted any company. FuzzBuzz drafts the messages, and a person has to approve and send them.'],
   ['Is a job ad enough proof?', `No, it’s a clue. But it’s in the company’s own words. In ${DATA.clue.job} of my ${F.companies} companies, the ad says portal invoices are part of the job, and ${DATA.clue.rejected} of those mention rejected or disputed ones. An ad can’t show how many invoices are stuck. One question on a first call can: “How many of your invoices are waiting in a portal right now?”`],
   ['What if I mark an ad wrong?', `I could, so I’ll read some twice. When all 50 are done, the ones I may have got wrong come back, mixed with ones I probably got right. I won’t know which is which. I’ll share both counts, before and after. ${file('check.py.txt', 'How it works')}`],
-].map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+].map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join(''));
 
 // Try-it examples
-$('#picks').innerHTML = TRY.map(([name], i) => `<button data-i="${i}">${name}</button>`).join('');
-$('#picks').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#line').value = TRY[b.dataset.i][1](star); check(); } };
-$('#line').value = star.evidence[0]; check();
+put('#picks', TRY.map(([name], i) => `<button data-i="${i}">${name}</button>`).join(''));
+if ($('#picks')) $('#picks').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#line').value = TRY[b.dataset.i][1](star); check(); } };
+if ($('#line')) { $('#line').value = star.evidence[0]; check(); }
 
 // Every source, in one place
 const FACT = { what_it_does: 'What it does', industry: 'Industry', employees: 'Size', headquarters: 'Head office', parent_company: 'Owner', accounting_software: 'Accounting software', customers: 'Customers' };
@@ -215,7 +216,9 @@ function fill() {
   $('#sheet').innerHTML = found.length ? `<table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${found.map((r) => `<tr>${r.map((c, i) => `<td>${i === 3 ? c : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="none">Nothing matches that search</p>';
   $('#sheet').scrollTop = 0;
 }
-$('#find').oninput = fill;
+if ($('#find')) $('#find').oninput = fill;
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { openTab(b.dataset.tab); const again = $(`#tabs [data-tab="${tab}"]`); if (b.closest('#tabs')) again.focus(); } });
-openTab('jobs');
-$('#code').innerHTML = [['find_ads', 'Finds the job ads'], ['filter_ads', 'Removes the wrong ones'], ['research', 'The AI agent and its checks'], ['rank', 'Gives the scores'], ['drafts', 'Writes the emails and waits for a yes'], ['linkedin', 'Writes the LinkedIn messages'], ['customers', 'Counts what the ads ask for'], ['mcp_check', 'Tests the MCP server'], ['enrich', 'Checks my numbers with Clay and Apollo'], ['stress', 'Tests my scoring marks'], ['ai_check', 'Has two AI models check 50 ads'], ['mcp_server', 'Lets an AI assistant look things up']].map(([f, t]) => `<li>${file(`${f}.py.txt`, `${f}.py`)}<br>${t}</li>`).join('');
+if ($('#sources')) { const want = new URLSearchParams(location.search).get('tab'); openTab(Object.hasOwn(TABS, want) ? want : 'jobs'); }
+// The page fills itself in, so go to the linked part once it has its full height
+addEventListener('load', () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) to.scrollIntoView({ behavior: 'instant' }); });
+put('#code', [['find_ads', 'Finds the job ads'], ['filter_ads', 'Removes the wrong ones'], ['research', 'The AI agent and its checks'], ['rank', 'Gives the scores'], ['drafts', 'Writes the emails and waits for a yes'], ['linkedin', 'Writes the LinkedIn messages'], ['customers', 'Counts what the ads ask for'], ['mcp_check', 'Tests the MCP server'], ['enrich', 'Checks my numbers with Clay and Apollo'], ['stress', 'Tests my scoring marks'], ['ai_check', 'Has two AI models check 50 ads'], ['mcp_server', 'Lets an AI assistant look things up']].map(([f, t]) => `<li>${file(`${f}.py.txt`, `${f}.py`)}<br>${t}</li>`).join(''));

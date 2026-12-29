@@ -4,8 +4,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p,ol,dl,dd{margin:0}
 h1,h2,h3,strong{font-weight:500}
-h1{font-size:56px;line-height:60px;letter-spacing:-.03em;text-wrap:balance}
-h2{text-wrap:balance;font-size:36px;line-height:44px;letter-spacing:-.01em}
+h1{font-size:44px;line-height:52px;letter-spacing:-.03em;text-wrap:balance}
+h2{text-wrap:balance;font-size:28px;line-height:36px;letter-spacing:-.01em}
 h3{font-size:20px;line-height:28px}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--mute)}
 a:hover{text-decoration-color:currentColor}
@@ -24,6 +24,7 @@ section>h3{margin:64px 0 4px}.sub{max-width:680px;margin-bottom:24px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;min-height:calc(100svh - 64px);max-height:860px;padding-top:32px;padding-bottom:32px}
 .lead{font-size:18px;line-height:28px;margin:24px 0 32px;max-width:520px}
+.gist{max-width:520px;margin-bottom:32px}.gist div{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}.gist dt{font-weight:500}.gist dd{color:var(--soft)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .button{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--card);font:500 15px/20px inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
 .button:hover{background:#2c3a31}.button:active{transform:scale(.98)}
@@ -155,7 +156,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin
 footer a+a{margin-left:20px}
 
 @media(max-width:960px){
- h1{font-size:40px;line-height:44px;letter-spacing:-.02em}h2{font-size:28px;line-height:36px}
+ h1{font-size:32px;line-height:40px;letter-spacing:-.02em}h2{font-size:24px;line-height:32px}
  section{padding:64px 20px 0}
  .nav{padding:0 20px}
  .menu{display:block;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}

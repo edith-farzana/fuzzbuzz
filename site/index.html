@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FuzzBuzz, find companies with stuck invoices</title>
-<meta name="description" content="FuzzBuzz reads public job ads to find companies that struggle to get their invoices paid. Fuzzy job ads go in, customers worth a buzz come out.">
+<title>FuzzBuzz, lists of companies that need help with invoices</title>
+<meta name="description" content="I find companies that show signs of invoice trouble. If you sell help with invoices, billing or collections, ask me for a list with reasons to call.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2542d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#main">FuzzBuzz</a>
-  <nav id="links" aria-label="Page sections"><a href="#you">What it does</a><a href="#trail">How it works</a><a href="#calls">Results</a><a href="#sources">Data and code</a><a href="#honest">What I tested</a><a href="#hire">Who made it</a></nav>
+  <nav id="links" aria-label="Page sections"><a href="#calls">Sample list</a><a href="#get">Get your list</a><a href="#try">Try it</a><a href="#trust">Can you trust it?</a><a href="details.html">How it’s built</a></nav>
   <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
 <main id="main">
@@ -23,97 +23,71 @@
   <p class="shout">If you like it, give me a buzz</p>
   <p class="ways"><a class="button" href="https://www.linkedin.com/in/shaik-farzana-edith"><span class="wide">Message me on LinkedIn</span><span class="slim">LinkedIn</span></a><a class="more" href="https://edith-farzana.github.io/"><span class="wide">See my portfolio</span><span class="slim">Portfolio</span></a><a class="more" href="proof.html"><span class="wide">Watch my AI agent work</span><span class="slim">AI agent</span></a></p>
 </div>
-<p class="bio">I’m Shaik Farzana, a computer science engineering student in Bengaluru, specialising in AI and machine learning. I made FuzzBuzz, and I’d love to hear what you think of it.</p>
 <section class="hero">
   <div class="hello">
-    <h1><span class="hi">Find the companies that are stuck waiting to get paid. Meet</span>
-      <span class="word"><span class="fuzz" id="fuzz">Fuzz<canvas aria-hidden="true"></canvas></span><span class="buzz">Buzz</span></span></h1>
-    <p class="tag">Fuzzy job ads go in. Customers worth a buzz come out</p>
-    <p class="only">FuzzBuzz reads public job ads and spots companies that struggle with invoices. It’s for teams who sell the fix.</p>
-    <p class="actions"><a class="button" href="#you">Try it on a job ad</a><a class="more" href="#trail">See how it works</a></p>
+    <h1 class="word"><span class="fuzz" id="fuzz">Fuzz<canvas aria-hidden="true"></canvas></span><span class="buzz">Buzz</span></h1>
+    <p class="tag">I find companies that show signs of invoice trouble, so you know who to call first</p>
+    <dl class="deal">
+      <div><dt>Who it’s for</dt><dd>Teams that sell help with invoices, billing or collections</dd></div>
+      <div><dt>What you get</dt><dd>A ranked list of companies, why each one is on it, and a first message</dd></div>
+      <div><dt>How to get it</dt><dd>Message me. I make the list for you, so there’s no app to learn</dd></div>
+    </dl>
+    <p class="actions"><a class="button" href="https://www.linkedin.com/in/shaik-farzana-edith">Ask me for a list</a><a class="more" href="#calls">See a sample first</a></p>
   </div>
   <div class="me"><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 50a26 26 0 0 1 0-36M28 42a14 14 0 0 1 0-20" /></svg><img src="assets/farzana.webp" width="472" height="899" alt="Cartoon cutout of Farzana walking with a phone in hand"></div>
 </section>
 
-<section class="you" id="you">
-  <div class="head"><h2>A job ad can tell you who needs help</h2>
-    <p>Big customers often make you send invoices through their own website, called a <mark>customer portal</mark>. One wrong detail and the invoice bounces. When that keeps happening, a company hires someone to deal with it, and says so in the job ad. FuzzBuzz finds that ad.</p></div>
-  <div class="needs" id="needs"></div>
-  <div class="try">
-    <div><h3>It’s easy to use. Try it</h3><p>Paste one line from any job ad. FuzzBuzz tells you if that company may have stuck invoices.</p>
-      <div class="picks" id="picks"></div>
-      <label for="line">A line from a job ad</label><textarea id="line" rows="3"></textarea></div>
-    <div class="answer" id="answer" aria-live="polite"></div>
-  </div>
-  <p class="today">It works today, but it isn’t an app you can sign up for yet. I run the full thing from my laptop with a few commands.</p>
-</section>
-
-<section class="trail" id="trail">
-  <div class="head"><h2>Here’s how it works, step by step</h2>
-    <p>Let’s follow Company A, a real company with a real job ad. I’ve hidden its name, and I use my own words, not the ad’s. The highlighted words are what a sales team would call each step.</p></div>
-  <ol id="stops"></ol>
-</section>
-
 <section class="calls" id="calls">
-  <div class="head"><h2>Who would FuzzBuzz call first?</h2><p>The top five out of <span data-n="companies"></span>. Tap one to see why, and the email it drafts.</p></div>
+  <div class="head"><h2>Here’s a sample list</h2><p>These are five real companies. This page is public, so I’ve hidden their names. Tap one to see why it’s there and what you could say.</p></div>
   <div class="ringing">
     <div class="phone"><p class="top">Who to call</p><div id="contacts" role="group" aria-label="Top five companies"></div></div>
     <div id="call" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="learned" id="learned">
-  <div class="head"><h2>What the ads say people do by hand</h2>
-    <p>This is <mark>customer research</mark>. I counted what these <span data-n="companies"></span> companies are hiring people to do. Open a line to see which ones.</p></div>
-  <div class="two">
-    <div id="tasks"></div>
-    <div class="pitch">
-      <p class="who">What I’d say to them first. Not tested yet</p>
-      <blockquote>Before you hire someone to chase invoices, see how much of the list software can take</blockquote>
-      <p>Choosing what to say, and who to, is <mark>positioning</mark>. These companies are already hiring for this work, so the best time to reach them is while the job is still open.</p>
-    </div>
-  </div>
-  <ul class="notes">
-    <li><h3>Software companies struggle too</h3><p>I expected factories and builders. But <span data-n="unmatched"></span> of the <span data-n="companies"></span> didn’t match an industry on my list, and most of those sell software. It could just be where I looked, as tech companies use these job boards a lot.</p></li>
-    <li><h3>Builders use other words</h3><p>One construction company calls them pay applications, not invoices. If you search for the wrong word, you miss them.</p></li>
-    <li><h3>Some already have a tool</h3><p>Two of the ads name a tool that should do this work, and they’re still hiring. I’d ask what their team still does by hand.</p></li>
-  </ul>
+<section class="role" id="why">
+  <div class="head"><h2>Most lists give you names. This one gives you a reason to call</h2>
+    <p>When invoices keep getting stuck, a company hires someone to chase them. Its job ad tells you so. FuzzBuzz is the tool I built to find those ads.</p></div>
+  <ol class="relay">
+    <li class="ours"><h3>A real reason to call</h3><p>You know what the company is hiring for, so you can open with that instead of a cold hello.</p></li>
+    <li class="ours"><h3>The best ones first</h3><p>Every company gets a score out of 100, with the reason for each point. So your team starts at the top, not at A.</p></li>
+    <li class="ours"><h3>A first message, ready</h3><p>Each one mentions what that company is hiring for. Your team edits it and decides if it goes.</p></li>
+  </ol>
 </section>
 
-<section class="sources" id="sources">
-  <div class="head"><h2>Don’t take my word for it</h2><p>FuzzBuzz keeps the exact words and a link for every fact. In public I hide anything that could lead to a company, because nobody asked to be on a list of stuck invoices. Everything else is here.</p></div>
-  <div class="tabs" id="tabs" role="group" aria-label="Choose what to look at"></div>
-  <div class="bar"><p id="about"></p><label for="find">Search</label><input id="find" type="search" autocomplete="off"></div>
-  <div class="sheet" id="sheet" tabindex="0" role="region" aria-label="Data table"></div>
-  <h3>My code, one file per step</h3>
-  <ul class="code" id="code"></ul>
+<section class="get" id="get">
+  <div class="head"><h2>How to get your own list</h2><p>It works like hiring a freelancer. You tell me what you need, and I do the work.</p></div>
+  <ol class="needs">
+    <li><span class="num">1</span><h3>Tell me who you sell to</h3><p>Message me on LinkedIn with what you sell and the kind of customer you want.</p></li>
+    <li><span class="num">2</span><h3>We agree on it first</h3><p>How many companies, one list or a fresh one regularly, and the price. If FuzzBuzz can’t find your customers, I’ll say so.</p></li>
+    <li><span class="num">3</span><h3>You get the list</h3><p>I run FuzzBuzz, check the results and send you the companies, the reasons and the messages. You choose who to contact.</p></li>
+  </ol>
+  <p class="actions"><a class="button" href="https://www.linkedin.com/in/shaik-farzana-edith">Ask me for a list</a></p>
 </section>
 
-<section class="hire" id="hire">
-  <div class="head"><h2>Who made it</h2></div>
-  <ul>
-    <li><img src="assets/think.webp" width="389" height="720" loading="lazy" alt="Sticker of Farzana thinking, hand on chin"><div><h3>I figure things out</h3><p>I worked on machine learning at Bharat Electronics, and I built FARIS, a <mark>customer retention</mark> project. That means spotting who might leave before they do.</p></div></li>
-    <li><img src="assets/phone.webp" width="387" height="720" loading="lazy" alt="Sticker of Farzana holding a phone"><div><h3>I talk to people</h3><p>I led a team of 10+ as President of TEDx Presidency University, for 500+ attendees. I also led our Theatrical Society, so <mark>storytelling</mark> comes with me.</p></div></li>
-    <li><img src="assets/farzana.webp" width="472" height="899" loading="lazy" alt="Sticker of Farzana with an awkward grimace"><div><h3>I say when it’s not done</h3><p>I’d rather show you a gap than hide it. You’d call that <mark>ownership</mark>. What I tested, and what’s still open, is right below.</p></div></li>
-  </ul>
-  <div class="terms">
-    <div class="head"><h3>I’m an engineer who learned how invoices work</h3><p>I study <mark>computer science engineering</mark>, not finance. That’s how I could build the Python, the AI agent and this page. But you can’t find companies with stuck invoices if you don’t know how they get stuck, so I learned the words finance teams use. Here they are, the way I’d explain them.</p></div>
-    <dl>
-      <div><dt>Accounts receivable</dt><dd>Money customers owe you for things you’ve already delivered.</dd></div>
-      <div><dt>Order to cash</dt><dd>The whole trip, from a customer’s order to the money in your bank.</dd></div>
-      <div><dt>Customer portal</dt><dd>The website a big customer makes you use to send your invoice, like Coupa or SAP Ariba. Your customer’s accounts payable team runs it, so you’ll also hear “AP portal”.</dd></div>
-      <div><dt>Purchase order</dt><dd>The customer’s written order, with a number. If your invoice doesn’t match it, the portal can reject the invoice.</dd></div>
-      <div><dt>Remittance and cash application</dt><dd>A remittance says which invoices a payment is for. Cash application is matching that payment to those invoices.</dd></div>
-      <div><dt>Short pay</dt><dd>The customer pays less than the invoice, maybe for damaged goods. Someone has to find out why, then accept it or dispute it.</dd></div>
-      <div><dt>Collections</dt><dd>Following up until the invoice is paid.</dd></div>
-      <div><dt>DSO, days sales outstanding</dt><dd>About how many days you wait to get paid. If customers owe you $300,000 and you sold $900,000 on credit in 90 days, that’s 300,000 ÷ 900,000 × 90 = 30 days.</dd></div>
-    </dl>
+<section class="you" id="try">
+  <div class="try solo">
+    <div><h3>Try it on a job ad</h3><p>Paste one line from any job ad. FuzzBuzz tells you if that company may have stuck invoices.</p>
+      <div class="picks" id="picks"></div>
+      <label for="line">A line from a job ad</label><textarea id="line" rows="3"></textarea></div>
+    <div class="answer" id="answer" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="honest" id="honest">
-  <h2>What I tested, and what’s still open</h2>
-  <div id="gaps"></div>
+<section class="list" id="trust">
+  <div class="head"><h2>Can you trust the list?</h2><p>Here’s what I can prove today, and what I can’t yet.</p></div>
+  <ul class="count">
+    <li><p class="big"><span><span data-n="agreed"></span> of <span data-n="picked"></span></span></p><p><b>Picks that two other AI models agreed with,</b> in a test on <span data-n="tested"></span> new ads. It’s careful, so it may miss some companies.</p><p><a href="details.html#honest">See the test</a></p></li>
+    <li><p class="big"><span data-n="tried"></span><svg viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10h42M36 3l8 7-8 7"/></svg><span data-n="kept"></span></p><p><b>Facts the AI offered, facts that made it in.</b> Each one is saved with a quote and a link.</p><p><a href="details.html?tab=facts#sources">See the facts</a></p></li>
+    <li><p class="big"><span>0</span></p><p><b>Customers won so far.</b> It’s new, and I haven’t contacted anyone on the list. You could be the first.</p><p><a href="details.html#honest">What’s still open</a></p></li>
+  </ul>
+</section>
+
+<section class="ask-me" id="ask">
+  <div class="who-am"><img src="assets/phone.webp" width="387" height="720" loading="lazy" alt="Sticker of Farzana holding a phone">
+    <div><h2>Hi, I’m Farzana. You’d be working with me</h2>
+      <p>I’m a computer science engineering student in Bengaluru, specialising in AI and machine learning. I built FuzzBuzz and I run it myself, so you’d talk to me and not to a support form.</p>
+      <p class="actions"><a class="button" href="https://www.linkedin.com/in/shaik-farzana-edith">Message me on LinkedIn</a><a class="more" href="details.html">See how it’s built</a></p></div></div>
 </section>
 
 </main>
