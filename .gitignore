@@ -10,3 +10,6 @@ __pycache__/
 
 # raw downloads stay on this computer
 data/raw/
+
+# Vercel link
+.vercel

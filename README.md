@@ -2,6 +2,8 @@
 
 Fuzzy job ads go in. Customers worth a buzz come out.
 
+**See it live: https://fuzzbuzz-omega.vercel.app**
+
 When a company's invoices keep getting stuck in customer portals, it hires someone to chase them, and says so in the job ad. FuzzBuzz reads public job ads, finds those companies, researches them, ranks them and drafts a first email. A person approves every email. Nothing here can send one.
 
 I'm Shaik Farzana, a computer science engineering student specialising in AI and machine learning. I built this with Claude Code as my coding assistant.
