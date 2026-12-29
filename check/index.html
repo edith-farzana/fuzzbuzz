@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand check, Stuck Invoice Radar</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#f1f4ee;--card:#fbfcf9;--raised:#e5ebe1;--ink:#18211b;--soft:#46534a;--mute:#5f6b62;--line:rgba(24,33,27,.12);--red:#b3261e;--green:#1f6b4a;--ease:cubic-bezier(.22,1,.36,1);--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,ul{margin:0}h1,h2,b{font-weight:500}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--mute)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:40px 24px 64px}
+aside{position:sticky;top:40px;align-self:start}
+h1{font-size:28px;line-height:36px;letter-spacing:-.01em;text-wrap:balance}
+.rules{padding:0;list-style:none;margin-top:20px;font-size:14px;line-height:20px;color:var(--soft)}
+.rules li{padding:12px 0;border-top:1px solid var(--line)}.rules b{color:var(--ink)}
+.count{display:flex;justify-content:space-between;margin:20px 0 8px;font-size:14px;line-height:20px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.grid button{height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--card);font:400 12px/16px var(--mono);transition:background-color .16s var(--ease)}
+.grid button:hover{background:var(--raised)}
+.grid .done{background:#cdd8cb}.grid .unsure{background:var(--raised);border-style:dashed;border-color:var(--mute)}
+.grid [aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.ad{position:relative;border-radius:4px;background:var(--card);box-shadow:0 1px 2px rgba(24,33,27,.08),0 16px 40px rgba(24,33,27,.1)}
+.top{padding:32px;border-bottom:1px solid var(--line)}
+.k{font:400 13px/20px var(--mono);color:var(--mute)}
+h2{margin:4px 160px 4px 0;font-size:24px;line-height:32px}
+.top a{display:inline-block;margin-top:8px;font-size:14px;line-height:20px}
+.stamp{position:absolute;right:24px;top:24px;padding:4px 12px;border:2px solid;border-radius:4px;font:500 14px/20px var(--mono);transform:rotate(-6deg)}
+.stamp.yes{color:var(--green)}.stamp.no{color:var(--red)}
+.text{padding:24px 32px 32px;overflow-wrap:anywhere}.text p{max-width:720px;margin-bottom:12px;color:var(--soft)}
+mark{padding:0 2px;border-radius:2px;background:#f3d9d3;color:var(--ink)}
+.answer{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;padding:16px 32px;border-top:1px solid var(--line);border-radius:0 0 4px 4px;background:var(--card)}
+.answer label{font-weight:500}
+.choices{display:flex;gap:8px}
+.choices button{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid rgba(24,33,27,.4);border-radius:8px;background:var(--card);font-weight:500;white-space:nowrap;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.choices button:hover{background:var(--raised)}.choices button:active{transform:scale(.98)}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
+kbd{min-width:20px;padding:0 4px;border:1px solid;border-radius:4px;font:400 12px/16px var(--mono);opacity:.7}
+input{grid-column:1/-1;width:100%;height:44px;padding:0 12px;border:1px solid rgba(24,33,27,.4);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+#say{grid-column:1/-1;min-height:20px;font-size:14px;line-height:20px;color:var(--mute)}#say.bad{color:var(--red)}
+@media(max-width:960px){
+ main{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px 40px}aside{position:static}
+ .grid button{height:32px}
+ .top{padding:64px 20px 20px}h2{margin-right:0;font-size:20px;line-height:28px}.text{padding:20px}
+ .answer{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 20px}.choices button{flex:1;justify-content:center;padding:0 8px}kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <aside>
+  <h1>Does this company belong on YourCompany’s list?</h1>
+  <ul class="rules">
+   <li><b>Yes</b> if the ad shows staff here use customer portals to send invoices, check them or fix rejected ones. Asking for experience with these portals counts</li>
+   <li><b>No</b> if they only pay suppliers, or the portal is for something else</li>
+   <li><b>No</b> if the ad is from a recruiter hiring for another company, or the company sells portal or invoice collection software</li>
+   <li><b>Not sure</b> if the ad could be read both ways</li>
+  </ul>
+  <div class="count"><b id="count"></b><span class="k">Saved in sheet.csv</span></div>
+  <div class="grid" id="grid"></div>
+ </aside>
+ <article class="ad" aria-live="polite">
+  <div class="top"><p class="k" id="where"></p><h2 id="title"></h2><p id="company"></p><a id="link" target="_blank" rel="noreferrer">Open the original ad</a><span class="stamp" id="stamp" hidden></span></div>
+  <div class="text" id="text"></div>
+  <div class="answer">
+   <label for="note">Does it belong?</label>
+   <div class="choices" id="choices"><button data-a="yes">Yes <kbd>1</kbd></button><button data-a="no">No <kbd>2</kbd></button><button data-a="not sure">Not sure <kbd>3</kbd></button></div>
+   <input id="note" maxlength="500" placeholder="Why, in a few words (optional)">
+   <p id="say" role="status"></p>
+  </div>
+ </article>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const WORDS = /\b(portals?|invoic\w*|coupa|ariba|textura|openinvoice|tungsten|taulia|tradeshift|jaggaer)\b/gi;
+let ads = [], at = 0, busy = false;
+
+function line(text) {
+  const p = document.createElement('p');
+  let from = 0;
+  for (const m of text.matchAll(WORDS)) {
+    const word = document.createElement('mark');
+    word.textContent = m[0];
+    p.append(text.slice(from, m.index), word);
+    from = m.index + m[0].length;
+  }
+  p.append(text.slice(from));
+  return p;
+}
+function progress() {
+  const done = ads.filter(a => a.answer).length;
+  $('count').textContent = done === ads.length ? 'All ' + done + ' checked' : done + ' of ' + ads.length + ' checked';
+  $('grid').replaceChildren(...ads.map((a, i) => {
+    const b = document.createElement('button');
+    b.textContent = a.number;
+    b.className = a.answer === 'not sure' ? 'unsure' : a.answer ? 'done' : '';
+    b.setAttribute('aria-current', i === at);
+    b.setAttribute('aria-label', 'Ad ' + a.number + ', ' + (a.answer || 'not checked'));
+    b.onclick = () => leave(i);
+    return b;
+  }));
+}
+function show(i) {
+  at = i;
+  const a = ads[i];
+  $('where').textContent = 'Ad ' + a.number + ' of ' + ads.length + (a.posted ? ', posted ' + a.posted : '');
+  $('title').textContent = a.job_title;
+  $('company').textContent = a.company + (a.location ? ', ' + a.location : '');
+  $('link').href = a.link;
+  $('text').replaceChildren(...a.lines.map(line));
+  $('note').value = a.note || '';
+  $('stamp').hidden = !a.answer;
+  $('stamp').textContent = {yes: 'Belongs', no: 'Does not belong', 'not sure': 'Not sure'}[a.answer] || '';
+  $('stamp').className = 'stamp ' + a.answer.replace(' ', '-');
+  for (const b of $('choices').children) b.setAttribute('aria-pressed', b.dataset.a === a.answer);
+  progress();
+}
+function say(text, bad) { $('say').textContent = text; $('say').className = bad ? 'bad' : ''; }
+async function save(answer) {
+  const a = ads[at], note = $('note').value.trim();
+  try {
+    const r = await fetch('/mark', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({number: a.number, answer, note})});
+    if (!r.ok) { say((await r.json()).error, true); return false; }
+  } catch { say('Not saved. Start python check.py again, then reload this page.', true); return false; }
+  a.answer = answer; a.note = note;
+  return true;
+}
+async function choose(answer) {
+  if (busy) return;
+  busy = true;
+  const a = ads[at];
+  if (await save(answer)) {
+    const next = [...ads.keys()].map(k => (at + k + 1) % ads.length).find(k => !ads[k].answer);
+    say(next === undefined ? 'All 50 checked. Open the Mark 50 ads section of FuzzBuzz for your second look' : 'Saved ' + a.company + ' as ' + answer);
+    show(next ?? at);
+    if (next !== undefined) document.querySelector('.ad').scrollIntoView({block: 'start'});
+  }
+  busy = false;
+}
+async function leave(i) {
+  // Keep a note that was edited on an ad already marked
+  if (busy) return;
+  const a = ads[at];
+  if (a.answer && $('note').value.trim() !== (a.note || '') && !await save(a.answer)) return;
+  say(''); show(i);
+}
+$('choices').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.a); };
+document.onkeydown = e => {
+  if (e.target.id === 'note' || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const b = $('choices').children['123'.indexOf(e.key)];
+  if (b) choose(b.dataset.a);
+};
+fetch('/ads').then(r => r.json()).then(list => { ads = list; show(Math.max(0, ads.findIndex(a => !a.answer))); });
+</script>
+</body>
+</html>

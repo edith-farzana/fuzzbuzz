@@ -1,0 +1,70 @@
+{
+ "runs": 10000,
+ "swing": 0.5,
+ "companies": {
+  "Company A": {
+   "top_three": 100,
+   "top_five": 100
+  },
+  "Company B": {
+   "top_three": 100,
+   "top_five": 100
+  },
+  "Company C": {
+   "top_three": 94,
+   "top_five": 100
+  },
+  "Company D": {
+   "top_three": 5,
+   "top_five": 94
+  },
+  "Company E": {
+   "top_three": 0,
+   "top_five": 80
+  },
+  "Company F": {
+   "top_three": 0,
+   "top_five": 13
+  },
+  "Company G": {
+   "top_three": 0,
+   "top_five": 3
+  },
+  "Company H": {
+   "top_three": 0,
+   "top_five": 2
+  },
+  "Company I": {
+   "top_three": 0,
+   "top_five": 9
+  },
+  "Company J": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company K": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company L": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company M": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company N": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company O": {
+   "top_three": 0,
+   "top_five": 0
+  },
+  "Company P": {
+   "top_three": 0,
+   "top_five": 0
+  }
+ }
+}

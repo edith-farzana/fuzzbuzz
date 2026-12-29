@@ -1,0 +1,17 @@
+company,score,band,why
+Company A,85,Contact first,"Staff handle rejected or disputed portal invoices; logistics and freight, an industry on my list; 1,000 or more staff, inside my range"
+Company B,85,Contact first,"Invoice portals are part of the job; construction, an industry on my list; uses Sage, a system on my list"
+Company C,75,Contact first,"Staff handle rejected or disputed portal invoices; uses QuickBooks, a system on my list; names customer portals"
+Company D,65,Contact next,"Invoice portals are part of the job; manufacturing, an industry on my list; names customer portals"
+Company E,60,Contact next,"Staff handle rejected or disputed portal invoices; 250 to 999 staff, inside my range"
+Company F,55,Contact next,"Staff handle rejected or disputed portal invoices; sells through retailers, where deductions are common"
+Company G,50,Contact next,"Invoice portals are part of the job; uses NetSuite, a system on my list; 50 to 249 staff, but the number is old"
+Company H,50,Contact next,"Invoice portals are part of the job; names customer portals; 50 to 249 staff, inside my range"
+Company I,45,Wait,"Invoice portals are part of the job; manufacturing, an industry on my list; names customer portals; under 50 staff, probably too small to need this yet"
+Company J,45,Wait,"Invoice portals are part of the job; the ad asks for NetSuite, a system on my list; 250 to 999 staff, but the number is old"
+Company K,45,Wait,"Invoice portals are part of the job; 250 to 999 staff, inside my range"
+Company L,40,Wait,"Invoice portals are part of the job; names customer portals; 250 to 999 staff, but the number is old"
+Company M,40,Wait,"Asks for portal experience; names customer portals; 50 to 249 staff, inside my range"
+Company N,40,Wait,"Asks for portal experience; 250 to 999 staff, inside my range; sells software for logistics and freight, close to an industry on my list"
+Company O,35,Wait,"Asks for portal experience; uses NetSuite, a system on my list; names customer portals"
+Company P,30,Wait,Asks for portal experience; names customer portals
